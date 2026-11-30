@@ -36,7 +36,7 @@ h2{font-size:1rem;font-weight:500;color:var(--mute);margin:0 0 1.1rem}
 .m{color:var(--mute)}
 
 /* header */
-header{padding-top:clamp(3rem,10vw,7rem)}
+header{padding-top:clamp(1.5rem,4vw,2.5rem)}
 .name{font-size:1.0625rem;font-weight:600;margin:0}
 .role{color:var(--mute);margin:0 0 2rem}
 .intro p{font-size:1.0625rem}
@@ -45,33 +45,9 @@ header{padding-top:clamp(3rem,10vw,7rem)}
 .links a:hover{color:var(--ink)}
 .links a.cv{color:var(--pen)}
 
-/* figure */
-.lab{background:var(--soft);border-radius:12px;padding:clamp(1rem,3vw,1.75rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(1rem,3vw,2rem);align-items:start}
-.lab h3{font-size:1rem;font-weight:600;margin:0 0 .25rem}
-.lab .hint{font-size:.9375rem;color:var(--mute);margin:0 0 1rem}
-.circ{display:grid;grid-template-columns:2.2rem repeat(3,minmax(0,1fr));gap:.5rem 0;align-items:center;position:relative}
-.circ .q{font-size:.8125rem;color:var(--mute);font-variant-numeric:tabular-nums}
-.cell{position:relative;display:flex;justify-content:center;align-items:center;height:52px}
-.cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--ink);opacity:.35}
-.g{position:relative;z-index:1;min-width:52px;height:40px;border-radius:7px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 .875rem "Hanken Grotesk",sans-serif;cursor:pointer;transition:transform .1s ease-out,background .15s}
-.g:active{transform:scale(.95)}
-.g.off{border-style:dashed;opacity:.45;font-weight:500}
-.g.on{background:var(--ink);color:var(--bg)}
-.cx{grid-column:span 1;display:flex;justify-content:center}
-.cxrow{display:grid;grid-template-columns:2.2rem repeat(3,minmax(0,1fr));margin-top:.25rem}
-.cxb{justify-self:center;font:500 .8125rem "Hanken Grotesk",sans-serif;color:var(--mute);background:none;border:1.5px solid var(--line);border-radius:999px;padding:.25rem .7rem;min-height:32px;cursor:pointer}
-.cxb[aria-pressed=true]{color:var(--pen);border-color:var(--pen)}
-.cxline{position:absolute;width:1.5px;background:var(--pen);z-index:0;pointer-events:none}
-.presets{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
-.presets button{font:500 .8125rem "Hanken Grotesk",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:7px;padding:.35rem .7rem;min-height:34px;cursor:pointer}
-.presets button:hover{border-color:var(--ink)}
-.plots{display:grid;gap:.75rem}
-.plot{position:relative;height:clamp(190px,24vw,250px);touch-action:none}
-.plot svg,.kslice svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.kslice{position:relative;height:70px}
-.readout{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;font-size:.875rem;color:var(--mute)}
-.readout b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.figcap{font-size:.9375rem;color:var(--mute);margin-top:1rem;max-width:38rem}
+/* ambient figure: Gaussian process prior samples drifting slowly */
+.motion{margin-top:clamp(1.5rem,5vw,3.5rem)}
+.motion canvas{display:block;width:100%;height:clamp(180px,22vw,260px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 
 /* lists */
 .items{list-style:none;margin:0;padding:0}
@@ -86,16 +62,15 @@ details summary:hover{color:var(--ink)}
 footer{margin-top:clamp(4rem,9vw,6rem);padding-bottom:3rem;color:var(--mute);font-size:.9375rem}
 .mail{font-size:1.0625rem}
 
-@media (max-width:760px){
-  .lab{grid-template-columns:minmax(0,1fr)}
-}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .g,a{transition:none}
+  a{transition:none}
 }
 </style>
 </head>
 <body>
+
+<div class="wide motion" aria-hidden="true"><canvas id="field"></canvas></div>
 
 <header class="col">
   <p class="name">Kerem Bükrü</p>
@@ -113,28 +88,6 @@ footer{margin-top:clamp(4rem,9vw,6rem);padding-bottom:3rem;color:var(--mute);fon
   </nav>
 </header>
 
-<section class="wide" aria-labelledby="labtitle">
-  <div class="lab">
-    <div>
-      <h3 id="labtitle">Build a quantum kernel</h3>
-      <p class="hint">Click a gate to change it. Each gate encodes the input x as a rotation angle.</p>
-      <div class="circ" id="circ"></div>
-      <div class="cxrow" id="cxrow"></div>
-      <div class="presets" aria-label="Example circuits">
-        <button type="button" data-p="0">No entanglement</button>
-        <button type="button" data-p="1">Entangled</button>
-        <button type="button" data-p="2">Deeper</button>
-        <button type="button" data-p="3">Only RZ</button>
-      </div>
-    </div>
-    <div class="plots">
-      <div class="plot"><svg id="gpsvg" role="img" aria-label="Gaussian process fit using the quantum kernel"></svg></div>
-      <div class="kslice"><svg id="ksvg" role="img" aria-label="Kernel similarity to the point x equals 0.5"></svg></div>
-      <div class="readout"><span>Similarity k(0.5, x) of the encoded states</span><span>Negative log marginal likelihood <b id="nlml">–</b></span></div>
-    </div>
-  </div>
-  <p class="figcap">The circuit maps x to a two-qubit state |φ(x)⟩, simulated in your browser. The fidelity kernel k(x, x′) = |⟨φ(x)|φ(x′)⟩|² then defines a Gaussian process. Lower marginal likelihood means the kernel explains the data better; in PPO-QGP a reinforcement learning agent searches over circuits with that score.</p>
-</section>
 
 <section class="col">
   <h2>Research</h2>
@@ -191,166 +144,59 @@ footer{margin-top:clamp(4rem,9vw,6rem);padding-bottom:3rem;color:var(--mute);fon
 
 <script>
 {
-  // ---------- two-qubit statevector simulator ----------
-  // state: Float64Array [re0,im0,re1,im1,re2,im2,re3,im3], basis |q1 q0>
-  const S2 = Math.SQRT1_2;
-  function apply1(s, q, m) { // m = [a,b,c,d] complex as [re,im] pairs: [[ar,ai],[br,bi],[cr,ci],[dr,di]]
-    const bit = 1 << q;
-    for (let i = 0; i < 4; i++) if (!(i & bit)) {
-      const j = i | bit;
-      const xr = s[2*i], xi = s[2*i+1], yr = s[2*j], yi = s[2*j+1];
-      const [a, b, c, d] = m;
-      s[2*i]   = a[0]*xr - a[1]*xi + b[0]*yr - b[1]*yi;
-      s[2*i+1] = a[0]*xi + a[1]*xr + b[0]*yi + b[1]*yr;
-      s[2*j]   = c[0]*xr - c[1]*xi + d[0]*yr - d[1]*yi;
-      s[2*j+1] = c[0]*xi + c[1]*xr + d[0]*yi + d[1]*yr;
-    }
-  }
-  const H = [[S2,0],[S2,0],[S2,0],[-S2,0]];
-  const RX = t => { const c = Math.cos(t/2), s = Math.sin(t/2); return [[c,0],[0,-s],[0,-s],[c,0]]; };
-  const RY = t => { const c = Math.cos(t/2), s = Math.sin(t/2); return [[c,0],[-s,0],[s,0],[c,0]]; };
-  const RZ = t => { const c = Math.cos(t/2), s = Math.sin(t/2); return [[c,-s],[0,0],[0,0],[c,s]]; };
-  function cnot(s) { // control q0, target q1: swap |01> and |11> (indices 1 and 3)
-    let r = s[2], i = s[3]; s[2] = s[6]; s[3] = s[7]; s[6] = r; s[7] = i;
-  }
-
-  // ---------- circuit model ----------
-  const GATES = ['', 'RX', 'RY', 'RZ'];
-  const PRESETS = [
-    { g: [['RY','RY'], ['',''], ['','']], cx: [false,false,false] },
-    { g: [['RY','RY'], ['RZ','RZ'], ['RY','']], cx: [true,true,false] },
-    { g: [['RY','RY'], ['RY','RY'], ['RY','RY']], cx: [true,true,true] },
-    { g: [['RZ',''], ['',''], ['','']], cx: [false,false,false] }
-  ];
-  let circ = JSON.parse(JSON.stringify(PRESETS[1]));
-  const SCALE = 1.6 * Math.PI; // angle per unit input, grows with layer for data re-uploading
-
-  function state(x) {
-    const s = new Float64Array(8); s[0] = 1;
-    apply1(s, 0, H); apply1(s, 1, H);
-    for (let l = 0; l < 3; l++) {
-      const t = SCALE * x * (l + 1) / 2;
-      for (let q = 0; q < 2; q++) {
-        const g = circ.g[l][q];
-        if (g) apply1(s, q, g === 'RX' ? RX(t) : g === 'RY' ? RY(t) : RZ(t));
-      }
-      if (circ.cx[l]) cnot(s);
-    }
-    return s;
-  }
-  function fid(a, b) {
-    let re = 0, im = 0;
-    for (let i = 0; i < 4; i++) { re += a[2*i]*b[2*i] + a[2*i+1]*b[2*i+1]; im += a[2*i]*b[2*i+1] - a[2*i+1]*b[2*i]; }
-    return re*re + im*im;
-  }
-
-  // ---------- Gaussian process with the fidelity kernel ----------
-  const pts = [[0.06,0.34],[0.18,0.58],[0.33,0.50],[0.47,0.70],[0.62,0.62],[0.80,0.36],[0.93,0.44]];
-  const sf2 = 0.03, sn2 = 0.0006, prior = 0.5;
-  function chol(A) {
-    const n = A.length, L = A.map(r => r.map(() => 0));
-    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
-      let s = A[i][j];
-      for (let q = 0; q < j; q++) s -= L[i][q] * L[j][q];
-      L[i][j] = i === j ? Math.sqrt(Math.max(s, 1e-12)) : s / L[j][j];
-    }
-    return L;
-  }
-  const fwd = (L, b) => { const y = []; for (let i = 0; i < b.length; i++) { let v = b[i]; for (let q = 0; q < i; q++) v -= L[i][q] * y[q]; y.push(v / L[i][i]); } return y; };
-  const bwd = (L, y) => { const n = y.length, x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let v = y[i]; for (let q = i + 1; q < n; q++) v -= L[q][i] * x[q]; x[i] = v / L[i][i]; } return x; };
-
-  const NX = 160, XS = Array.from({ length: NX + 1 }, (_, i) => i / NX);
-  function solve() {
-    const SX = XS.map(state), SP = pts.map(p => state(p[0]));
-    const Y = pts.map(p => p[1] - prior), n = pts.length;
-    const K = SP.map((a, i) => SP.map((b, j) => sf2 * fid(a, b) + (i === j ? sn2 : 0)));
-    const L = chol(K), alpha = bwd(L, fwd(L, Y));
-    let nl = 0.5 * Y.reduce((t, y, i) => t + y * alpha[i], 0) + n / 2 * Math.log(2 * Math.PI);
-    for (let i = 0; i < n; i++) nl += Math.log(L[i][i]);
-    const mid = state(0.5);
-    const out = SX.map(sx => {
-      const ks = SP.map(sp => sf2 * fid(sp, sx));
-      const v = fwd(L, ks);
-      const m = prior + ks.reduce((t, c, i) => t + c * alpha[i], 0);
-      const vr = Math.max(sf2 * fid(sx, sx) - v.reduce((t, c) => t + c * c, 0), 0);
-      return [m, 1.96 * Math.sqrt(vr), fid(mid, sx)];
-    });
-    return { out, nl };
-  }
-
-  // ---------- drawing ----------
-  const gsv = document.getElementById('gpsvg'), ksv = document.getElementById('ksvg'), nlEl = document.getElementById('nlml');
-  let res = solve();
-  function draw() {
-    const W = gsv.clientWidth, Hh = gsv.clientHeight, M = 8;
-    const sx = x => M + x * (W - 2 * M), sy = y => M + (1 - y) * (Hh - 2 * M);
-    const P = res.out;
-    const up = XS.map((x, i) => sx(x).toFixed(1) + ',' + sy(P[i][0] + P[i][1]).toFixed(1)).join(' ');
-    const lo = XS.map((x, i) => sx(x).toFixed(1) + ',' + sy(P[i][0] - P[i][1]).toFixed(1)).reverse().join(' ');
-    const mean = XS.map((x, i) => sx(x).toFixed(1) + ',' + sy(P[i][0]).toFixed(1)).join(' ');
-    gsv.innerHTML =
-      `<polygon points="${up} ${lo}" fill="var(--penfill)"/>` +
-      `<polyline points="${mean}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>` +
-      pts.map(p => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="4.5" fill="var(--ink)" stroke="var(--soft)" stroke-width="2"/>`).join('');
-    const KW = ksv.clientWidth, KH = ksv.clientHeight;
-    const kx = x => M + x * (KW - 2 * M), ky = v => 4 + (1 - v) * (KH - 8);
-    const kp = XS.map((x, i) => kx(x).toFixed(1) + ',' + ky(P[i][2]).toFixed(1)).join(' ');
-    ksv.innerHTML =
-      `<line x1="${M}" x2="${KW - M}" y1="${ky(0)}" y2="${ky(0)}" stroke="var(--ink)" stroke-opacity=".2"/>` +
-      `<polygon points="${kx(0)},${ky(0)} ${kp} ${kx(1)},${ky(0)}" fill="var(--pen)" fill-opacity=".14"/>` +
-      `<polyline points="${kp}" fill="none" stroke="var(--pen)" stroke-width="1.5"/>` +
-      `<line x1="${kx(.5)}" x2="${kx(.5)}" y1="${ky(0)}" y2="${ky(1)}" stroke="var(--ink)" stroke-dasharray="2 3" stroke-opacity=".5"/>`;
-    nlEl.textContent = res.nl.toFixed(1);
-  }
-
-  // ---------- circuit UI ----------
-  const cEl = document.getElementById('circ'), cxEl = document.getElementById('cxrow');
-  function buildUI() {
-    let h = '';
-    for (let q = 0; q < 2; q++) {
-      h += `<span class="q">q${q}</span>`;
-      for (let l = 0; l < 3; l++) {
-        const g = circ.g[l][q];
-        h += `<div class="cell"><button type="button" class="g ${g ? 'on' : 'off'}" data-l="${l}" data-q="${q}" aria-label="Layer ${l + 1}, qubit ${q}: ${g || 'no gate'}">${g ? g + '(x)' : '+'}</button></div>`;
-      }
-    }
-    cEl.innerHTML = h;
-    let c = '<span></span>';
-    for (let l = 0; l < 3; l++) c += `<button type="button" class="cxb" data-l="${l}" aria-pressed="${circ.cx[l]}">CNOT</button>`;
-    cxEl.innerHTML = c;
-    // draw CNOT connectors between the two wires
-    cEl.querySelectorAll('.cxline').forEach(e => e.remove());
-    for (let l = 0; l < 3; l++) if (circ.cx[l]) {
-      const a = cEl.querySelector(`.g[data-l="${l}"][data-q="0"]`).parentElement;
-      const b = cEl.querySelector(`.g[data-l="${l}"][data-q="1"]`).parentElement;
-      const line = document.createElement('span');
-      line.className = 'cxline';
-      line.style.left = (a.offsetLeft + a.offsetWidth - 6) + 'px';
-      line.style.top = (a.offsetTop + a.offsetHeight / 2) + 'px';
-      line.style.height = (b.offsetTop - a.offsetTop) + 'px';
-      cEl.appendChild(line);
-    }
-  }
-  function update() { res = solve(); buildUI(); draw(); }
-  cEl.addEventListener('click', e => {
-    const b = e.target.closest('.g'); if (!b) return;
-    const l = +b.dataset.l, q = +b.dataset.q;
-    circ.g[l][q] = GATES[(GATES.indexOf(circ.g[l][q]) + 1) % GATES.length];
-    update();
-    cEl.querySelector(`.g[data-l="${l}"][data-q="${q}"]`).focus();
-  });
-  cxEl.addEventListener('click', e => {
-    const b = e.target.closest('.cxb'); if (!b) return;
-    circ.cx[+b.dataset.l] = !circ.cx[+b.dataset.l];
-    update();
-  });
-  document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => {
-    circ = JSON.parse(JSON.stringify(PRESETS[+b.dataset.p])); update();
+  // Smooth random functions drawn from a Gaussian process prior (RBF kernel) via
+  // random Fourier features; each feature's phase drifts slowly over time.
+  const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  const D = 24, CURVES = 9, ell = 0.16;
+  const curves = Array.from({ length: CURVES }, () => ({
+    w: Array.from({ length: D }, () => gauss() / ell),
+    b: Array.from({ length: D }, () => rnd() * 2 * Math.PI),
+    v: Array.from({ length: D }, () => (rnd() - 0.5) * 0.24),
+    a: Array.from({ length: D }, () => gauss())
   }));
-
-  buildUI();
-  const ro = new ResizeObserver(() => { buildUI(); draw(); });
-  ro.observe(gsv);
+  let W = 0, H = 0, ink = '#000', pen = '#00f';
+  function size() {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cs = getComputedStyle(document.documentElement);
+    ink = cs.getPropertyValue('--ink').trim(); pen = cs.getPropertyValue('--pen').trim();
+  }
+  function f(c, x, t) {
+    let s = 0;
+    for (let k = 0; k < D; k++) s += c.a[k] * Math.cos(c.w[k] * x + c.b[k] + c.v[k] * t);
+    return s * Math.sqrt(2 / D);
+  }
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    const n = Math.max(60, Math.round(W / 6)), amp = H * 0.16, mid = H / 2;
+    curves.forEach((c, i) => {
+      ctx.beginPath();
+      for (let j = 0; j <= n; j++) {
+        const x = j / n, y = mid - f(c, x, t) * amp;
+        j ? ctx.lineTo(x * W, y) : ctx.moveTo(x * W, y);
+      }
+      const lead = i === 0;
+      ctx.strokeStyle = lead ? pen : ink;
+      ctx.globalAlpha = lead ? 0.95 : 0.14;
+      ctx.lineWidth = lead ? 1.75 : 1.1;
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+  }
+  let t0 = performance.now(), raf = 0, visible = true;
+  function loop(now) { frame((now - t0) / 1000); raf = requestAnimationFrame(loop); }
+  function start() { cancelAnimationFrame(raf); if (reduce.matches || !visible) { frame(0); return; } raf = requestAnimationFrame(loop); }
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; start(); }).observe(cv);
+  const ro = new ResizeObserver(() => { size(); start(); });
+  ro.observe(cv);
+  reduce.addEventListener('change', start);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { size(); start(); });
 }
 </script>
 </body>
