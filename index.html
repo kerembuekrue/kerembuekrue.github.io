@@ -104,10 +104,6 @@ section{padding-block:clamp(3.5rem,8vw,6.5rem) 0}
 details summary{font:500 .9375rem var(--sans);color:var(--mute);cursor:pointer;padding-block:.6rem;list-style-position:outside}
 details summary:hover{color:var(--ink)}
 
-/* route + off the clock */
-.route{width:100%;height:auto;display:block;margin:.5rem 0 2rem;color:var(--ink)}
-.route text{font:500 13px var(--sans);fill:var(--mute)}
-.route .here{fill:var(--ink);font-weight:600}
 
 /* close */
 .close{padding-block:clamp(4rem,10vw,8rem) clamp(2.5rem,5vw,4rem)}
@@ -153,7 +149,7 @@ footer{padding-block:2rem 2.5rem}
   <section class="hero">
     <h1 class="rise">Kerem Bükrü</h1>
     <p class="meta who rise d1">Research scientist at the German Aerospace Center (DLR), Stuttgart · PhD candidate, University of Stuttgart · DLR Quantum Fellow</p>
-    <p class="statement rise d2">A crash simulation can take hours. I build models that predict its result in milliseconds and say how far to trust them, and I study how quantum computers can help them scale.</p>
+    <p class="statement rise d2">Crash simulations are expensive. I build surrogate models that learn from a few of them and say how far their predictions can be trusted, and I research what quantum algorithms might contribute to those models.</p>
     <div class="actions rise d3">
       <a class="btn" href="assets/cv.pdf">Download CV</a>
       <a href="mailto:kerembuekrue@gmail.com">Email</a>
@@ -178,7 +174,7 @@ footer{padding-block:2rem 2.5rem}
     <div class="work">
       <div>
         <p>Engineers optimize car structures by running finite element crash simulations, again and again. Each run is slow, so I build <strong>surrogate models</strong> that learn from a handful of runs and stand in for the rest. My tool of choice is the Gaussian process, because it comes with honest error bars.</p>
-        <p>The catch: exact Gaussian processes get expensive fast as data grows. In my PhD I study how <strong>variational quantum algorithms</strong> can lift that limit, either by solving the linear system at the core of the model or by finding a compact spectral approximation of it.</p>
+        <p>The catch: exact Gaussian processes get expensive as data grows. In my PhD I investigate whether <strong>variational quantum algorithms</strong> can help here, either by solving the linear system at the core of the model or by finding a compact spectral approximation of it.</p>
         <p>Lately I've also been letting <strong>reinforcement learning design quantum kernels</strong>: an agent proposes circuits and is rewarded when the Gaussian process explains the data better.</p>
       </div>
       <div class="tools">
@@ -197,7 +193,7 @@ footer{padding-block:2rem 2.5rem}
         <div>
           <h3><a href="https://iopscience.iop.org/article/10.1088/2632-2153/aeb504/meta">Variational Quantum Principal Component Analysis for Hilbert Space Gaussian Process Regression</a></h3>
           <p class="meta"><b class="status">Accepted</b> · <b>K. Bükrü</b> et al. · Machine Learning: Science and Technology</p>
-          <p>A VQPCA-based spectral approximation that makes Hilbert space Gaussian process regression scale.</p>
+          <p>A VQPCA-based spectral approximation for Hilbert space Gaussian process regression.</p>
         </div>
       </li>
       <li class="pub">
@@ -213,26 +209,14 @@ footer{padding-block:2rem 2.5rem}
         <div>
           <h3><a href="https://arxiv.org/abs/2510.15486">A Hybrid Quantum Solver for Gaussian Process Regression</a></h3>
           <p class="meta"><b class="status">Under revision</b> · <b>K. Bükrü</b> et al. · arXiv:2510.15486 · under revision at Machine Learning: Science and Technology</p>
-          <p>A variational quantum linear solver for the matrix inversion at the heart of exact Gaussian process regression.</p>
+          <p>A variational quantum linear solver for the matrix inversion in exact Gaussian process regression.</p>
         </div>
       </li>
     </ol>
   </section>
 
   <section id="path">
-    <h2>How I got here</h2>
-    <div class="col">
-      <p>I grew up in Gelsenkirchen, studied mechanical engineering in Dortmund, wrote my Master's thesis on topology optimization in Lund, and moved to Stuttgart for DLR. Along the way I simulated crashes at Porsche, modelled gas turbines at Siemens Energy and calculated gears at Bosch Rexroth.</p>
-    </div>
-    <svg class="route" viewBox="0 0 640 70" role="img" aria-label="Route: Gelsenkirchen, Dortmund, Lund, Stuttgart">
-      <path d="M20 40 C 120 10, 150 10, 200 40 S 330 70, 400 40 S 560 10, 620 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5" opacity=".45"/>
-      <g fill="currentColor"><circle cx="20" cy="40" r="4"/><circle cx="200" cy="40" r="4"/><circle cx="400" cy="40" r="4"/></g>
-      <circle cx="620" cy="40" r="6" fill="var(--pen)"/>
-      <text x="20" y="66" text-anchor="start">Gelsenkirchen</text>
-      <text x="200" y="66" text-anchor="middle">Dortmund</text>
-      <text x="400" y="66" text-anchor="middle">Lund</text>
-      <text x="620" y="66" text-anchor="end" class="here">Stuttgart</text>
-    </svg>
+    <h2>CV</h2>
 
     <div class="cvgrid">
       <div>
@@ -271,12 +255,6 @@ footer{padding-block:2rem 2.5rem}
     </div>
   </section>
 
-  <section id="offline">
-    <h2>Off the clock</h2>
-    <div class="col">
-      <p>While a simulation runs, I'm usually somewhere else: doing calisthenics, out on a run, or playing basketball or football. At home there's an electric guitar that gets more attention than my neighbours would like, and an espresso machine I use mostly as an excuse to practise latte art.</p>
-    </div>
-  </section>
 
   <section class="close" id="contact">
     <p class="meta">Quantum machine learning, Gaussian processes, a collaboration or a role: write to me.</p>
