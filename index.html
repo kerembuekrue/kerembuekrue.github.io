@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerem Bükrü</title>
+<meta name="description" content="Kerem Bükrü, PhD researcher in quantum and classical machine learning at the German Aerospace Center (DLR).">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a researcher's homepage for recruiters and fellow scientists
+   IDEA a figure from his own papers: a Gaussian process posterior, the object his research makes faster
+   PICTURE live GP regression in the first screen, mean line and 95% band; click adds an observation
+   COLOUR white ground, black ink, one mint field (#b8f5d0) for the band; night black with mint ink
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT name and summary across the top, figure full width in a mint band beneath; on a phone stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d0c);--ink:light-dark(#0b0d0c,#eef3f0);--mute:light-dark(#4a524e,#a7b2ac);--rule:light-dark(#dfe5e1,#26302b);--mint:light-dark(#b8f5d0,#1d4a33);--mintink:light-dark(#0b0d0c,#b8f5d0);--accent:light-dark(#0a7d4b,#7fe8ab);--todo:light-dark(#8a5a00,#ffcf70)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;margin-bottom:24px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band+.band{border-top:1px solid var(--rule)}
+header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--mute)}
+.nav nav a:hover{color:var(--ink)}
+.hero{padding-bottom:28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--ink);max-width:36em;margin-top:18px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.facts li{border-top:1px solid var(--rule);padding-top:10px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px}
+.facts span{color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--mint);color:var(--mintink);border-color:var(--mintink)}
+.figband{background:var(--mint);color:var(--mintink);padding-block:20px 16px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.fig{position:relative;height:clamp(260px,34vw,400px);cursor:crosshair}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.figcap button{font:600 14px Inter,sans-serif;background:none;border:1.5px solid currentColor;color:inherit;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.skills dt{font-weight:600;margin-top:14px}
+.skills dt:first-child{margin-top:0}
+.skills dd{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;border:1px solid var(--rule);border-radius:6px;padding:2px 9px;white-space:nowrap}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.theme{border-top:3px solid var(--ink);padding-top:16px}
+.theme svg{width:100%;height:84px;display:block;margin-bottom:12px}
+.theme p{color:var(--mute);font-size:15px;margin-top:8px}
+.pubs{list-style:none;margin:0;padding:0}
+.pub{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:20px;padding-block:20px;border-top:1px solid var(--rule)}
+.pub .yr{font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700;line-height:1}
+.pub .au{color:var(--mute);font-size:15px;margin:6px 0}
+.pub .ab{font-size:15px;margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--mint);color:var(--mintink);border-radius:4px;padding:1px 8px;margin-right:6px}
+.todo{display:inline-block;font-size:13px;color:var(--todo);border:1px dashed currentColor;border-radius:4px;padding:0 6px;margin-left:4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:20px;padding-block:14px;border-top:1px solid var(--rule)}
+.tl .d{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap;width:9.5em}
+.tl .org{color:var(--mute);font-size:15px}
+.tl p{font-size:15px;margin:4px 0 0}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;padding-block:10px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact a:hover{color:var(--mint)}
+.contact ul{list-style:none;margin:0;padding:0;font-size:17px}
+.contact li{border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-block:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.contact li span{opacity:.7}
+footer{font-size:14px;color:var(--mute);padding-block:20px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+@media(max-width:860px){.hero .wrap,.two,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.themes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav nav{gap:12px;font-size:14px}.pub,.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.tl .d{width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <b>Kerem Bükrü</b>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Kerem Bükrü</h1>
+      <p class="lead">I build quantum and classical machine learning methods, with a focus on Gaussian processes and variational quantum algorithms, to make surrogate models faster and more scalable for engineering problems such as crashworthiness optimization.</p>
+      <div class="btns">
+        <a class="btn primary" href="assets/cv.pdf">Download CV</a>
+        <a class="btn" href="https://github.com/kerembuekrue">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/kerembkr">LinkedIn</a>
+        <a class="btn" href="mailto:kerembuekrue@gmail.com">Email</a>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span>Now</span>Research Scientist and PhD candidate, German Aerospace Center (DLR)</li>
+      <li><span>Institute</span>Institute of Vehicle Concepts, with the University of Stuttgart</li>
+      <li><span>Based in</span>Stuttgart, Germany</li>
+      <li><span>Fellowship</span>DLR Quantum Fellowship Program</li>
+    </ul>
+  </div>
+</section>
+
+<div class="figband" aria-label="Interactive Gaussian process regression">
+  <div class="wrap">
+    <div class="fig" id="gp"><svg id="gpsvg" role="img" aria-label="Gaussian process posterior mean with 95 percent confidence band"></svg></div>
+    <div class="figcap">
+      <span>Gaussian process regression, computed live: mean and 95% band. Click the plot to add an observation.</span>
+      <button type="button" id="gpreset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div>
+      <h2>About</h2>
+      <p>I am a Research Scientist at the German Aerospace Center (DLR) in Stuttgart and a PhD candidate in quantum machine learning with the University of Stuttgart. My work sits between machine learning, quantum computing and computational mechanics.</p>
+      <p>At DLR's Institute of Vehicle Concepts I develop metamodels for crashworthiness optimization. Exact Gaussian process regression gives honest uncertainty but scales poorly with data; I study how variational quantum algorithms and spectral approximations can lift that limit.</p>
+      <p>Before DLR I studied Mechanical Engineering at TU Dortmund (B.Sc. 1.2, M.Sc. 1.0) and wrote my Master's thesis on large-scale topology optimization of nonlinear systems at Lund University. Along the way I worked on finite element crash simulations at Porsche, gas turbine models at Siemens Energy and gear calculations at Bosch Rexroth.</p>
+      <p>Outside work: calisthenics, running, basketball, football, electric guitar, and latte art.</p>
+    </div>
+    <dl class="skills">
+      <dt>Methods</dt>
+      <dd><span class="chip">Variational quantum algorithms</span><span class="chip">Gaussian processes</span><span class="chip">Bayesian learning</span><span class="chip">Deep learning</span><span class="chip">Reinforcement learning</span><span class="chip">Nonlinear optimization</span><span class="chip">Finite element methods</span><span class="chip">High-performance computing</span></dd>
+      <dt>Software</dt>
+      <dd><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">GPyTorch</span><span class="chip">PennyLane</span><span class="chip">Qiskit</span><span class="chip">C++</span><span class="chip">MATLAB</span><span class="chip">LS-DYNA</span><span class="chip">Git</span><span class="chip">Linux</span></dd>
+      <dt>Languages</dt>
+      <dd><span class="chip">German (native)</span><span class="chip">English (fluent)</span></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div class="themes">
+      <div class="theme">
+        <svg viewBox="0 0 240 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 20h240M0 42h240M0 64h240" opacity=".35"/><rect x="30" y="10" width="34" height="64" rx="4" fill="var(--mint)"/><rect x="100" y="10" width="34" height="64" rx="4" fill="var(--mint)"/><rect x="170" y="10" width="34" height="64" rx="4" fill="var(--mint)"/><path d="M47 20v44M117 20v44M187 20v44"/></g></svg>
+        <h3>Quantum solvers for Gaussian processes</h3>
+        <p>Variational quantum linear solvers that accelerate the matrix inversion at the heart of exact GP regression, and VQPCA-based spectral approximations for scalable Hilbert space GPs.</p>
+      </div>
+      <div class="theme">
+        <svg viewBox="0 0 240 84" aria-hidden="true"><path d="M0 70 C40 66 60 20 100 26 S160 70 240 14 L240 84 L0 84Z" fill="var(--mint)"/><path d="M0 60 C40 56 60 30 100 36 S160 60 240 24" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="30" cy="58" r="3.5"/><circle cx="100" cy="36" r="3.5"/><circle cx="170" cy="52" r="3.5"/><circle cx="220" cy="30" r="3.5"/></g></svg>
+        <h3>Automated quantum kernel design</h3>
+        <p>Reinforcement learning (PPO) that designs quantum fidelity kernel circuits, optimized against the negative log marginal likelihood of the GP.</p>
+      </div>
+      <div class="theme">
+        <svg viewBox="0 0 240 84" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" fill="var(--mint)"><path d="M20 60 L70 60 L84 40 L150 40 L170 60 L220 60 L220 70 L20 70Z"/><circle cx="60" cy="72" r="9" fill="var(--bg)"/><circle cx="180" cy="72" r="9" fill="var(--bg)"/></g><path d="M226 30 L236 30 M226 44 L240 44 M226 58 L236 58" stroke="currentColor" stroke-width="1.5"/></svg>
+        <h3>Metamodels for crashworthiness</h3>
+        <p>Surrogate models that replace expensive finite element crash simulations, so vehicle structures can be optimized with far fewer full simulations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <ol class="pubs">
+      <li class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>Variational Quantum Principal Component Analysis for Hilbert Space Gaussian Process Regression</h3>
+          <p class="au"><b>K. Bükrü</b> et al. Machine Learning: Science and Technology, 2026</p>
+          <p class="ab"><span class="tag">Accepted</span>VQPCA-based spectral approximation for scalable Hilbert space Gaussian process regression. <span class="todo">Link fehlt</span></p>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="yr">2026</div>
+        <div>
+          <h3>PPO-QGP: Automated Quantum Kernel Design for Gaussian Process Regression</h3>
+          <p class="au"><b>K. Bükrü</b>, R. Sturm, T. Siefkes. Poster, QTML 2026</p>
+          <p class="ab"><span class="tag">Poster</span>Reinforcement learning (PPO) designs quantum fidelity kernel circuits, optimized against the negative log marginal likelihood. <span class="todo">Link fehlt</span></p>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="yr">2025</div>
+        <div>
+          <h3>A Hybrid Quantum Solver for Gaussian Process Regression</h3>
+          <p class="au"><b>K. Bükrü</b> et al. arXiv, 2025</p>
+          <p class="ab"><span class="tag">Under revision</span>Variational quantum linear solver to accelerate the matrix inversion in exact Gaussian process regression. Under revision at Machine Learning: Science and Technology. <span class="todo">arXiv-Link fehlt</span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="cv">
+  <div class="wrap">
+    <h2>CV</h2>
+    <div class="two">
+      <div>
+        <h3 style="margin-bottom:8px">Experience</h3>
+        <ol class="tl">
+          <li><div class="d">11/2023 – now</div><div><b>Research Scientist</b><div class="org">German Aerospace Center (DLR), Institute of Vehicle Concepts, Stuttgart</div><p>Quantum and classical machine learning for metamodel-based crashworthiness optimization; Gaussian process regression; DLR Quantum Fellowship Program.</p></div></li>
+          <li><div class="d">11/2022 – 09/2023</div><div><b>Research Assistant</b><div class="org">TU Dortmund, BMSD</div><p>Shape optimization with damage-incorporated material models; Python routines for nonlinear structural optimization.</p></div></li>
+          <li><div class="d">10/2022 – 03/2023</div><div><b>Working Student</b><div class="org">Siemens Energy AG, Mülheim an der Ruhr</div><p>Analysis of thermodynamic gas turbine measurements; models to predict gas turbine behaviour.</p></div></li>
+          <li><div class="d">04/2022 – 09/2022</div><div><b>Intern</b><div class="org">Porsche AG, Weissach</div><p>Finite element crash simulations in LS-DYNA; Python framework to compute head injury criteria.</p></div></li>
+        </ol>
+        <details>
+          <summary>Earlier positions (2018 – 2022)</summary>
+          <ol class="tl">
+            <li><div class="d">10/2021 – 08/2022</div><div><b>Research Assistant</b><div class="org">TU Dortmund, IOFM</div><p>Extended a magneto-mechanically coupled finite element framework in MATLAB.</p></div></li>
+            <li><div class="d">10/2021 – 03/2022</div><div><b>Working Student</b><div class="org">Bosch Rexroth AG, Dortmund</div><p>Stress measures for gears and transmission components; reconstruction of an automatic transmission.</p></div></li>
+            <li><div class="d">04/2021 – 07/2021</div><div><b>Intern</b><div class="org">Bosch Rexroth AG, Dortmund</div><p>Fatigue strength calculation of gears.</p></div></li>
+            <li><div class="d">04/2019 – 03/2021</div><div><b>Student Assistant</b><div class="org">TU Dortmund, IOFM</div><p>Multi-dimensional dynamic finite element codes in MATLAB and Python.</p></div></li>
+            <li><div class="d">10/2018 – 03/2019</div><div><b>Student Assistant</b><div class="org">TU Dortmund, HMOrga</div><p>Tutor for higher mathematics for engineering students.</p></div></li>
+          </ol>
+        </details>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px">Education</h3>
+        <ol class="tl">
+          <li><div class="d">11/2023 – now</div><div><b>PhD candidate, Quantum Machine Learning</b><div class="org">DLR &amp; University of Stuttgart</div></div></li>
+          <li><div class="d">04/2023 – 10/2023</div><div><b>Master's thesis, grade 1.0</b><div class="org">Lund University, Sweden</div><p>Large-scale topology optimization of nonlinear systems.</p></div></li>
+          <li><div class="d">10/2017 – 10/2023</div><div><b>M.Sc. (1.0) and B.Sc. (1.2), Mechanical Engineering</b><div class="org">TU Dortmund University</div><p>German scale, 1.0 is best.</p></div></li>
+          <li><div class="d">08/2015 – 06/2017</div><div><b>Abitur</b><div class="org">Leibniz-Gymnasium, Gelsenkirchen</div><p>Advanced courses in mathematics and physics.</p></div></li>
+        </ol>
+        <h3 style="margin:28px 0 8px">Awards and fellowships</h3>
+        <ol class="tl">
+          <li><div class="d">since ? <span class="todo">Datum fehlt</span></div><div><b>DLR Quantum Fellowship Program</b></div></li>
+          <li><div class="d">2019 – 2023</div><div><b>Deutschlandstipendium</b><div class="org">Germany Scholarship</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Contact</h2>
+      <p style="font-size:18px;max-width:30em">Open to conversations about quantum machine learning, Gaussian processes and research collaborations. Email is the fastest way to reach me.</p>
+    </div>
+    <ul>
+      <li><span>Email</span><a href="mailto:kerembuekrue@gmail.com">kerembuekrue@gmail.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/kerembuekrue">github.com/kerembuekrue</a></li>
+      <li><span>LinkedIn</span><a href="https://linkedin.com/in/kerembkr">linkedin.com/in/kerembkr</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Kerem Bükrü · Stuttgart</div></footer>
+
+<script>
+{
+  const s = document.getElementById('gpsvg');
+  const box = document.getElementById('gp');
+  const start = [[0.08,0.30],[0.22,0.62],[0.40,0.48],[0.58,0.80],[0.86,0.42]];
+  let pts = start.map(p => p.slice());
+  const ell = 0.09, sf2 = 0.04, sn2 = 0.0004, prior = 0.5;
+  const k = (a, b) => sf2 * Math.exp(-((a - b) ** 2) / (2 * ell * ell));
+  function chol(A) {
+    const n = A.length, L = A.map(r => r.map(() => 0));
+    for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
+      let sum = A[i][j];
+      for (let q = 0; q < j; q++) sum -= L[i][q] * L[j][q];
+      L[i][j] = i === j ? Math.sqrt(Math.max(sum, 1e-12)) : sum / L[j][j];
+    }
+    return L;
+  }
+  const fwd = (L, b) => { const y = []; for (let i = 0; i < b.length; i++) { let v = b[i]; for (let q = 0; q < i; q++) v -= L[i][q] * y[q]; y.push(v / L[i][i]); } return y; };
+  const bwd = (L, y) => { const n = y.length, x = Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let v = y[i]; for (let q = i + 1; q < n; q++) v -= L[q][i] * x[q]; x[i] = v / L[i][i]; } return x; };
+  function posterior(xs) {
+    const X = pts.map(p => p[0]), Y = pts.map(p => p[1] - prior);
+    const L = chol(X.map((a, i) => X.map((b, j) => k(a, b) + (i === j ? sn2 : 0))));
+    const alpha = bwd(L, fwd(L, Y));
+    return xs.map(x => {
+      const ks = X.map(a => k(a, x));
+      const v = fwd(L, ks);
+      const m = prior + ks.reduce((t, c, i) => t + c * alpha[i], 0);
+      const vr = Math.max(sf2 - v.reduce((t, c) => t + c * c, 0), 0);
+      return [x, m, 1.96 * Math.sqrt(vr)];
+    });
+  }
+  const M = { l: 4, r: 4, t: 14, b: 14 };
+  function draw() {
+    const W = box.clientWidth, H = box.clientHeight;
+    const sx = x => M.l + x * (W - M.l - M.r), sy = y => M.t + (1 - y) * (H - M.t - M.b);
+    const n = Math.max(80, Math.round(W / 4));
+    const P = posterior(Array.from({ length: n + 1 }, (_, i) => i / n));
+    const up = P.map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1] + p[2]).toFixed(1));
+    const lo = P.slice().reverse().map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1] - p[2]).toFixed(1));
+    const mean = P.map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1));
+    let grid = '';
+    for (let g = 1; g < 4; g++) grid += `<line x1="0" x2="${W}" y1="${sy(g / 4)}" y2="${sy(g / 4)}" stroke="currentColor" stroke-opacity=".12"/>`;
+    s.innerHTML = grid +
+      `<polygon points="${up.join(' ')} ${lo.join(' ')}" fill="currentColor" fill-opacity=".14"/>` +
+      `<polyline points="${mean.join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>` +
+      pts.map(p => `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="5.5" fill="currentColor" stroke="var(--mint)" stroke-width="2"/>`).join('');
+  }
+  box.addEventListener('click', e => {
+    const r = box.getBoundingClientRect(), W = r.width, H = r.height;
+    const x = (e.clientX - r.left - M.l) / (W - M.l - M.r), y = 1 - (e.clientY - r.top - M.t) / (H - M.t - M.b);
+    if (x < 0 || x > 1) return;
+    pts = pts.filter(p => Math.abs(p[0] - x) > 0.01);
+    pts.push([x, Math.min(Math.max(y, 0.02), 0.98)]);
+    draw();
+  });
+  document.getElementById('gpreset').addEventListener('click', () => { pts = start.map(p => p.slice()); draw(); });
+  const ro = new ResizeObserver(draw);
+  ro.observe(box);
+}
+</script>
+</body>
+</html>
