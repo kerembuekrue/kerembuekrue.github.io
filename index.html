@@ -5,93 +5,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerem Bükrü</title>
 <meta name="description" content="Kerem Bükrü, research scientist at the German Aerospace Center (DLR) and PhD candidate in quantum machine learning at the University of Stuttgart.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Minimal single column: one typeface, small type, grey section labels,
-   titles left and years right. Nothing animated, nothing decorative. */
-:root{--bg:#ffffff;--ink:#111111;--body:#2b2b2b;--mute:#8a8a8a;--sub:#6a6a6a;color-scheme:light}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#111111;--ink:#ededed;--body:#cfcfcf;--mute:#8a8a8a;--sub:#9a9a9a;color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#111111;--ink:#ededed;--body:#cfcfcf;--mute:#8a8a8a;--sub:#9a9a9a;color-scheme:dark}
+@font-face{font-family:Hanken;src:url(assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Hanken;src:url(assets/fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#fff;--ink:#14181f;--body:#343a45;--mute:#667080;--line:#dfe3e9;--soft:#f3f5f8;--acc:#0f5f8c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12151a;--ink:#eef1f5;--body:#c8cdd6;--mute:#929bab;--line:#2a303a;--soft:#1b2027;--acc:#7cc0e6;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-main{max-width:560px;margin:0 auto;padding:clamp(48px,10vw,112px) max(16px,6vw,env(safe-area-inset-right,0px)) 72px max(16px,6vw,env(safe-area-inset-left,0px))}
-a{color:var(--ink);text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.6 Hanken,system-ui,sans-serif}
+.page{max-width:1160px;margin:0 auto;padding:72px 40px 64px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:88px;align-items:start}
+a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
-p{color:var(--body);margin:0 0 14px}
-.me{margin-bottom:28px}
-.me b{display:block;font-weight:500;font-size:16px}
-.me span{color:var(--sub)}
-h2{font-size:15px;font-weight:500;color:var(--mute);margin:36px 0 8px}
-ul{list-style:none;margin:0;padding:0}
-li{padding:7px 0}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.row em{flex:none;font-style:normal;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
-.sub{color:var(--sub)}
-details summary{color:var(--mute);cursor:pointer;padding:7px 0}
-details summary:hover{color:var(--ink)}
-footer{margin-top:48px;color:var(--mute)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+p{margin:0 0 1em;max-width:66ch}
+h1,h2,h3{color:var(--ink);margin:0}
+aside{position:sticky;top:72px}
+.photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:20px}
+aside h1{font-size:24px;line-height:1.2;font-weight:650;letter-spacing:-.01em}
+aside p{font-size:15.5px;line-height:1.5;color:var(--mute);margin:6px 0 20px}
+aside ul,.list{list-style:none;margin:0;padding:0}
+aside li{font-size:16px;padding:3px 0}
+.lead{font-size:clamp(25px,2.9vw,33px);line-height:1.28;letter-spacing:-.015em;font-weight:500;color:var(--ink);margin-bottom:.9em;max-width:28ch;text-wrap:balance}
+section{margin-top:64px}
+h2{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-bottom:22px}
+.pub{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:24px 0;border-top:1px solid var(--line)}
+.pub h3{font-size:18.5px;line-height:1.35;font-weight:600}
+.pub p{margin:6px 0 0;font-size:16px}
+.by{color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;font-size:16px}
+details.bib summary{color:var(--acc);cursor:pointer;list-style:none}
+details.bib summary::-webkit-details-marker{display:none}
+details.bib[open]{flex-basis:100%}
+pre{margin:10px 0 0;padding:14px 16px;background:var(--soft);border-radius:6px;font:13px/1.55 ui-monospace,Menlo,monospace;overflow-x:auto;color:var(--body)}
+.thumb{width:100%;background:var(--soft);border-radius:6px;display:block;align-self:start}
+.thumb .ln{fill:none;stroke:var(--acc);stroke-width:2}
+.thumb .band{fill:var(--acc);opacity:.18}
+.thumb .dot{fill:var(--ink)}
+.thumb .wire{stroke:var(--mute);stroke-width:1}
+.thumb .gate{fill:var(--bg);stroke:var(--ink);stroke-width:1.3}
+.thumb .tgt{fill:var(--bg);stroke:var(--acc);stroke-width:2}
+.thumb text{font:600 12px Hanken,sans-serif;fill:var(--ink);text-anchor:middle}
+.list li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;padding:9px 0}
+.list time,.list .y{color:var(--mute);font-variant-numeric:tabular-nums}
+.list b{font-weight:600;color:var(--ink)}
+.list span{display:block;font-size:16px}
+details.more summary{color:var(--acc);cursor:pointer;padding:9px 0}
+footer{margin-top:64px;color:var(--mute);font-size:15px}
+@media (max-width:860px){
+ .page{grid-template-columns:minmax(0,1fr);gap:44px;padding:36px 20px 48px}
+ aside{position:static;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 20px;align-items:center}
+ .photo{margin:0}
+ aside p{margin:4px 0 0}
+ aside ul{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:18px}
+ section{margin-top:52px}
+}
+@media (max-width:560px){
+ .pub{grid-template-columns:minmax(0,1fr);gap:16px}
+ .pub .thumb{max-width:240px}
+ .list li{grid-template-columns:minmax(0,1fr);gap:0}
+}
 </style>
 </head>
 <body>
+<div class="page">
+<aside>
+  <img class="photo" src="assets/portrait.jpg" width="496" height="620" alt="Portrait of Kerem Bükrü">
+  <div><h1>Kerem Bükrü</h1>
+  <p>Research scientist at DLR and PhD candidate, University of Stuttgart</p></div>
+  <ul>
+    <li><a href="mailto:kerembuekrue@gmail.com">Email</a></li>
+    <li><a href="assets/cv.pdf">CV (PDF)</a></li>
+    <li><a href="https://scholar.google.com/citations?user=WTsyUfcAAAAJ">Google Scholar</a></li>
+    <li><a href="https://orcid.org/0009-0001-1800-1998">ORCID</a></li>
+    <li><a href="https://github.com/kerembuekrue">GitHub</a></li>
+    <li><a href="https://huggingface.co/kerembuekrue">Hugging Face</a></li>
+    <li><a href="https://www.linkedin.com/in/kerembuekrue">LinkedIn</a></li>
+  </ul>
+</aside>
 <main>
+  <p class="lead">I work on machine learning models that know how sure they are.</p>
+  <p>Mostly that means Gaussian processes. They learn from very little data and report their own uncertainty, which is what you want when every data point is an expensive crash simulation. Their weak spot is the linear algebra: it gets slow as the data grows. In my PhD I study where quantum algorithms could help with that, and where classical methods are still the better choice.</p>
+  <p>I do this at the Institute of Vehicle Concepts of the German Aerospace Center (DLR) in Stuttgart, as part of the DLR Quantum Fellowship Program.</p>
+  <p>I grew up in Gelsenkirchen and came to machine learning through mechanical engineering, which I studied in Dortmund and Lund. Away from the desk I train calisthenics, boulder, run, and pour a lot of latte art.</p>
 
-  <div class="me"><b>Kerem Bükrü</b><span>Quantum machine learning at DLR</span></div>
+  <section>
+    <h2>Publications</h2>
+    <article class="pub"><svg class="thumb" viewBox="0 0 240 160" role="img" aria-label="Illustration: Hilbert space basis functions, faded by spectral weight"><path class="ln" style="opacity:0.96" d="M12.0 22.4L14.4 22.0L16.9 21.6L19.3 21.2L21.7 20.9L24.1 20.5L26.6 20.1L29.0 19.7L31.4 19.3L33.8 19.0L36.3 18.6L38.7 18.2L41.1 17.9L43.6 17.5L46.0 17.2L48.4 16.8L50.8 16.5L53.3 16.2L55.7 15.9L58.1 15.6L60.5 15.3L63.0 15.0L65.4 14.7L67.8 14.4L70.2 14.2L72.7 13.9L75.1 13.7L77.5 13.4L80.0 13.2L82.4 13.0L84.8 12.8L87.2 12.6L89.7 12.5L92.1 12.3L94.5 12.1L96.9 12.0L99.4 11.9L101.8 11.8L104.2 11.7L106.7 11.6L109.1 11.5L111.5 11.5L113.9 11.4L116.4 11.4L118.8 11.4L121.2 11.4L123.6 11.4L126.1 11.4L128.5 11.5L130.9 11.5L133.3 11.6L135.8 11.7L138.2 11.8L140.6 11.9L143.1 12.0L145.5 12.1L147.9 12.3L150.3 12.5L152.8 12.6L155.2 12.8L157.6 13.0L160.0 13.2L162.5 13.4L164.9 13.7L167.3 13.9L169.8 14.2L172.2 14.4L174.6 14.7L177.0 15.0L179.5 15.3L181.9 15.6L184.3 15.9L186.7 16.2L189.2 16.5L191.6 16.8L194.0 17.2L196.4 17.5L198.9 17.9L201.3 18.2L203.7 18.6L206.2 19.0L208.6 19.3L211.0 19.7L213.4 20.1L215.9 20.5L218.3 20.9L220.7 21.2L223.1 21.6L225.6 22.0L228.0 22.4"/><path class="ln" style="opacity:0.85" d="M12.0 51.2L14.4 50.4L16.9 49.7L19.3 48.9L21.7 48.1L24.1 47.4L26.6 46.7L29.0 46.0L31.4 45.3L33.8 44.7L36.3 44.1L38.7 43.5L41.1 43.0L43.6 42.5L46.0 42.0L48.4 41.6L50.8 41.3L53.3 40.9L55.7 40.7L58.1 40.5L60.5 40.3L63.0 40.2L65.4 40.2L67.8 40.2L70.2 40.3L72.7 40.4L75.1 40.6L77.5 40.8L80.0 41.1L82.4 41.4L84.8 41.8L87.2 42.2L89.7 42.7L92.1 43.2L94.5 43.8L96.9 44.4L99.4 45.0L101.8 45.6L104.2 46.3L106.7 47.0L109.1 47.8L111.5 48.5L113.9 49.3L116.4 50.0L118.8 50.8L121.2 51.6L123.6 52.4L126.1 53.1L128.5 53.9L130.9 54.6L133.3 55.4L135.8 56.1L138.2 56.8L140.6 57.4L143.1 58.0L145.5 58.6L147.9 59.2L150.3 59.7L152.8 60.2L155.2 60.6L157.6 61.0L160.0 61.3L162.5 61.6L164.9 61.8L167.3 62.0L169.8 62.1L172.2 62.2L174.6 62.2L177.0 62.2L179.5 62.1L181.9 61.9L184.3 61.7L186.7 61.5L189.2 61.1L191.6 60.8L194.0 60.4L196.4 59.9L198.9 59.4L201.3 58.9L203.7 58.3L206.2 57.7L208.6 57.1L211.0 56.4L213.4 55.7L215.9 55.0L218.3 54.3L220.7 53.5L223.1 52.7L225.6 52.0L228.0 51.2"/><path class="ln" style="opacity:0.69" d="M12.0 80.0L14.4 78.8L16.9 77.7L19.3 76.6L21.7 75.5L24.1 74.4L26.6 73.5L29.0 72.6L31.4 71.8L33.8 71.0L36.3 70.4L38.7 69.9L41.1 69.5L43.6 69.2L46.0 69.0L48.4 69.0L50.8 69.1L53.3 69.3L55.7 69.6L58.1 70.1L60.5 70.6L63.0 71.3L65.4 72.0L67.8 72.9L70.2 73.8L72.7 74.8L75.1 75.8L77.5 76.9L80.0 78.1L82.4 79.2L84.8 80.4L87.2 81.5L89.7 82.7L92.1 83.8L94.5 84.9L96.9 85.9L99.4 86.8L101.8 87.7L104.2 88.5L106.7 89.2L109.1 89.8L111.5 90.3L113.9 90.6L116.4 90.9L118.8 91.0L121.2 91.0L123.6 90.9L126.1 90.6L128.5 90.3L130.9 89.8L133.3 89.2L135.8 88.5L138.2 87.7L140.6 86.8L143.1 85.9L145.5 84.9L147.9 83.8L150.3 82.7L152.8 81.5L155.2 80.4L157.6 79.2L160.0 78.1L162.5 76.9L164.9 75.8L167.3 74.8L169.8 73.8L172.2 72.9L174.6 72.0L177.0 71.3L179.5 70.6L181.9 70.1L184.3 69.6L186.7 69.3L189.2 69.1L191.6 69.0L194.0 69.0L196.4 69.2L198.9 69.5L201.3 69.9L203.7 70.4L206.2 71.0L208.6 71.8L211.0 72.6L213.4 73.5L215.9 74.4L218.3 75.5L220.7 76.6L223.1 77.7L225.6 78.8L228.0 80.0"/><path class="ln" style="opacity:0.52" d="M12.0 108.8L14.4 107.3L16.9 105.7L19.3 104.3L21.7 102.9L24.1 101.7L26.6 100.6L29.0 99.6L31.4 98.9L33.8 98.3L36.3 97.9L38.7 97.8L41.1 97.9L43.6 98.2L46.0 98.7L48.4 99.4L50.8 100.3L53.3 101.4L55.7 102.6L58.1 103.9L60.5 105.4L63.0 106.9L65.4 108.4L67.8 110.0L70.2 111.5L72.7 113.0L75.1 114.4L77.5 115.6L80.0 116.8L82.4 117.8L84.8 118.6L87.2 119.2L89.7 119.6L92.1 119.8L94.5 119.8L96.9 119.5L99.4 119.1L101.8 118.4L104.2 117.5L106.7 116.5L109.1 115.3L111.5 114.0L113.9 112.6L116.4 111.1L118.8 109.6L121.2 108.0L123.6 106.5L126.1 105.0L128.5 103.6L130.9 102.3L133.3 101.1L135.8 100.1L138.2 99.2L140.6 98.5L143.1 98.1L145.5 97.8L147.9 97.8L150.3 98.0L152.8 98.4L155.2 99.0L157.6 99.8L160.0 100.8L162.5 102.0L164.9 103.2L167.3 104.6L169.8 106.1L172.2 107.6L174.6 109.2L177.0 110.7L179.5 112.2L181.9 113.7L184.3 115.0L186.7 116.2L189.2 117.3L191.6 118.2L194.0 118.9L196.4 119.4L198.9 119.7L201.3 119.8L203.7 119.7L206.2 119.3L208.6 118.7L211.0 118.0L213.4 117.0L215.9 115.9L218.3 114.7L220.7 113.3L223.1 111.9L225.6 110.3L228.0 108.8"/><path class="ln" style="opacity:0.35" d="M12.0 137.6L14.4 135.7L16.9 133.8L19.3 132.0L21.7 130.5L24.1 129.1L26.6 128.0L29.0 127.2L31.4 126.7L33.8 126.6L36.3 126.8L38.7 127.3L41.1 128.2L43.6 129.4L46.0 130.8L48.4 132.4L50.8 134.2L53.3 136.1L55.7 138.0L58.1 139.9L60.5 141.8L63.0 143.5L65.4 145.0L67.8 146.3L70.2 147.4L72.7 148.1L75.1 148.5L77.5 148.6L80.0 148.3L82.4 147.7L84.8 146.8L87.2 145.6L89.7 144.1L92.1 142.5L94.5 140.7L96.9 138.8L99.4 136.8L101.8 134.9L104.2 133.1L106.7 131.4L109.1 129.9L111.5 128.6L113.9 127.7L116.4 127.0L118.8 126.6L121.2 126.6L123.6 127.0L126.1 127.7L128.5 128.6L130.9 129.9L133.3 131.4L135.8 133.1L138.2 134.9L140.6 136.8L143.1 138.8L145.5 140.7L147.9 142.5L150.3 144.1L152.8 145.6L155.2 146.8L157.6 147.7L160.0 148.3L162.5 148.6L164.9 148.5L167.3 148.1L169.8 147.4L172.2 146.3L174.6 145.0L177.0 143.5L179.5 141.8L181.9 139.9L184.3 138.0L186.7 136.1L189.2 134.2L191.6 132.4L194.0 130.8L196.4 129.4L198.9 128.2L201.3 127.3L203.7 126.8L206.2 126.6L208.6 126.7L211.0 127.2L213.4 128.0L215.9 129.1L218.3 130.5L220.7 132.0L223.1 133.8L225.6 135.7L228.0 137.6"/></svg><div>
+      <h3>Variational quantum principal component analysis for Hilbert space Gaussian process regression</h3>
+      <p class="by">K. Bükrü, R. Sturm, T. Siefkes. Machine Learning: Science and Technology 7, 065008 (2026)</p>
+      <p>Compresses a Gaussian process to its most important spectral components with shallow quantum circuits.</p>
+      <div class="links"><a href="https://doi.org/10.1088/2632-2153/aeb504">Paper</a><a href="https://iopscience.iop.org/article/10.1088/2632-2153/aeb504/pdf">PDF</a>
+      <details class="bib"><summary>BibTeX</summary><pre>@article{bukru2026vqpca,
+  title   = {Variational quantum principal component analysis for {Hilbert} space {Gaussian} process regression},
+  author  = {B{\"u}kr{\"u}, Kerem and Sturm, Ralf and Siefkes, Tjark},
+  journal = {Machine Learning: Science and Technology},
+  volume  = {7},
+  number  = {6},
+  pages   = {065008},
+  year    = {2026},
+  doi     = {10.1088/2632-2153/aeb504}
+}</pre></details></div></div></article>
+    <article class="pub"><svg class="thumb" viewBox="0 0 240 160" role="img" aria-label="Illustration: Gaussian process regression with uncertainty band"><path class="band" d="M12.0 59.5L14.4 63.6L16.9 67.7L19.3 71.8L21.7 75.5L24.1 78.7L26.6 80.2L29.0 77.8L31.4 75.4L33.8 73.8L36.3 73.2L38.7 73.6L41.1 75.0L43.6 76.8L46.0 76.4L48.4 74.4L50.8 72.6L53.3 71.4L55.7 71.0L58.1 71.6L60.5 73.1L63.0 75.6L65.4 79.0L67.8 83.1L70.2 87.7L72.7 92.5L75.1 96.9L77.5 99.3L80.0 98.9L82.4 98.3L84.8 98.1L87.2 98.4L89.7 99.1L92.1 100.4L94.5 101.4L96.9 98.4L99.4 93.3L101.8 87.6L104.2 81.4L106.7 75.1L109.1 68.9L111.5 63.0L113.9 57.5L116.4 52.5L118.8 48.1L121.2 44.4L123.6 41.4L126.1 39.2L128.5 37.7L130.9 37.0L133.3 37.1L135.8 37.9L138.2 39.3L140.6 41.4L143.1 44.0L145.5 46.9L147.9 50.1L150.3 53.1L152.8 54.7L155.2 52.9L157.6 51.7L160.0 51.7L162.5 52.9L164.9 55.3L167.3 58.6L169.8 62.3L172.2 63.1L174.6 62.2L177.0 61.1L179.5 60.2L181.9 59.6L184.3 59.6L186.7 60.2L189.2 61.6L191.6 63.8L194.0 66.7L196.4 70.3L198.9 74.5L201.3 79.0L203.7 80.2L206.2 75.9L208.6 71.1L211.0 66.3L213.4 61.7L215.9 57.3L218.3 53.3L220.7 49.8L223.1 46.7L225.6 44.1L228.0 42.0L228.0 121.1L225.6 119.5L223.1 117.4L220.7 114.8L218.3 111.7L215.9 108.0L213.4 103.9L211.0 99.4L208.6 94.6L206.2 89.6L203.7 84.8L201.3 85.3L198.9 88.8L196.4 91.6L194.0 93.6L191.6 94.5L189.2 94.3L186.7 93.0L184.3 90.6L181.9 87.2L179.5 83.0L177.0 78.3L174.6 73.3L172.2 68.4L169.8 65.4L167.3 65.4L164.9 65.4L162.5 64.8L160.0 63.7L157.6 61.9L155.2 59.6L152.8 57.6L150.3 59.6L147.9 64.0L145.5 69.1L143.1 74.8L140.6 80.7L138.2 86.6L135.8 92.4L133.3 97.8L130.9 102.7L128.5 107.1L126.1 110.8L123.6 113.8L121.2 116.0L118.8 117.5L116.4 118.2L113.9 118.2L111.5 117.5L109.1 116.2L106.7 114.4L104.2 112.2L101.8 109.8L99.4 107.3L96.9 105.0L94.5 104.3L92.1 106.9L89.7 109.0L87.2 109.9L84.8 109.7L82.4 108.1L80.0 105.6L77.5 102.5L75.1 101.7L72.7 102.5L70.2 103.2L67.8 103.4L65.4 103.1L63.0 102.1L60.5 100.3L58.1 97.9L55.7 94.9L53.3 91.5L50.8 87.8L48.4 84.2L46.0 81.0L43.6 80.1L41.1 81.8L38.7 83.6L36.3 84.8L33.8 85.4L31.4 85.1L29.0 84.1L26.6 83.0L24.1 85.7L21.7 90.0L19.3 94.6L16.9 99.2L14.4 103.7L12.0 107.9Z"/><path class="ln" d="M12.0 83.7L14.4 83.6L16.9 83.5L19.3 83.2L21.7 82.8L24.1 82.2L26.6 81.6L29.0 80.9L31.4 80.2L33.8 79.6L36.3 79.0L38.7 78.6L41.1 78.4L43.6 78.4L46.0 78.7L48.4 79.3L50.8 80.2L53.3 81.5L55.7 83.0L58.1 84.8L60.5 86.7L63.0 88.8L65.4 91.1L67.8 93.3L70.2 95.4L72.7 97.5L75.1 99.3L77.5 100.9L80.0 102.2L82.4 103.2L84.8 103.9L87.2 104.1L89.7 104.1L92.1 103.6L94.5 102.8L96.9 101.7L99.4 100.3L101.8 98.7L104.2 96.8L106.7 94.8L109.1 92.6L111.5 90.3L113.9 87.8L116.4 85.3L118.8 82.8L121.2 80.2L123.6 77.6L126.1 75.0L128.5 72.4L130.9 69.9L133.3 67.4L135.8 65.1L138.2 63.0L140.6 61.0L143.1 59.4L145.5 58.0L147.9 57.0L150.3 56.4L152.8 56.1L155.2 56.3L157.6 56.8L160.0 57.7L162.5 58.9L164.9 60.3L167.3 62.0L169.8 63.8L172.2 65.8L174.6 67.7L177.0 69.7L179.5 71.6L181.9 73.4L184.3 75.1L186.7 76.6L189.2 78.0L191.6 79.1L194.0 80.2L196.4 81.0L198.9 81.6L201.3 82.1L203.7 82.5L206.2 82.7L208.6 82.8L211.0 82.9L213.4 82.8L215.9 82.7L218.3 82.5L220.7 82.3L223.1 82.0L225.6 81.8L228.0 81.6"/><circle class="dot" cx="26.4" cy="81.7" r="3.4"/><circle class="dot" cx="44.4" cy="78.5" r="3.4"/><circle class="dot" cx="76.8" cy="100.5" r="3.4"/><circle class="dot" cx="94.8" cy="102.7" r="3.4"/><circle class="dot" cx="152.4" cy="56.1" r="3.4"/><circle class="dot" cx="170.4" cy="64.3" r="3.4"/><circle class="dot" cx="202.8" cy="82.4" r="3.4"/></svg><div>
+      <h3>A hybrid quantum solver for Gaussian process regression</h3>
+      <p class="by">K. Bükrü, S. Leger, M. L. Hickmann, H.-M. Rieser, R. Sturm, T. Siefkes. Accepted at Machine Learning: Science and Technology (2026)</p>
+      <p>Uses a variational quantum linear solver for the matrix inversion at the core of exact Gaussian process regression.</p>
+      <div class="links"><a href="https://arxiv.org/abs/2510.15486">arXiv</a><a href="https://arxiv.org/pdf/2510.15486">PDF</a>
+      <details class="bib"><summary>BibTeX</summary><pre>@misc{bukru2025hybrid,
+  title         = {A Hybrid Quantum Solver for {Gaussian} Process Regression},
+  author        = {B{\"u}kr{\"u}, Kerem and Leger, Steffen and Hickmann, M. Lautaro and Rieser, Hans-Martin and Sturm, Ralf and Siefkes, Tjark},
+  year          = {2025},
+  eprint        = {2510.15486},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  note          = {Accepted at Machine Learning: Science and Technology}
+}</pre></details></div></div></article>
+    <article class="pub"><svg class="thumb" viewBox="0 0 240 160" role="img" aria-label="Illustration: parameterised quantum circuit"><path class="wire" d="M12 28H228"/><path class="wire" d="M12 63H228"/><path class="wire" d="M12 98H228"/><path class="wire" d="M12 133H228"/><rect class="gate" x="25" y="16" width="30" height="24" rx="4"/><text x="40" y="32">H</text><rect class="gate" x="25" y="51" width="30" height="24" rx="4"/><text x="40" y="67">H</text><rect class="gate" x="25" y="86" width="30" height="24" rx="4"/><text x="40" y="102">H</text><rect class="gate" x="25" y="121" width="30" height="24" rx="4"/><text x="40" y="137">H</text><rect class="gate" x="67" y="16" width="30" height="24" rx="4"/><text x="82" y="32">Rx</text><rect class="gate" x="67" y="86" width="30" height="24" rx="4"/><text x="82" y="102">Rz</text><path class="ln" d="M112 28V69"/><circle class="dot" cx="112" cy="28" r="3.5"/><circle class="tgt" cx="112" cy="63" r="6.5"/><path class="ln" d="M105.5 63h13M112 56.5v13"/><path class="ln" d="M112 98V139"/><circle class="dot" cx="112" cy="98" r="3.5"/><circle class="tgt" cx="112" cy="133" r="6.5"/><path class="ln" d="M105.5 133h13M112 126.5v13"/><rect class="gate" x="131" y="51" width="30" height="24" rx="4"/><text x="146" y="67">Ry</text><rect class="gate" x="131" y="121" width="30" height="24" rx="4"/><text x="146" y="137">Rx</text><path class="ln" d="M176 63V104"/><circle class="dot" cx="176" cy="63" r="3.5"/><circle class="tgt" cx="176" cy="98" r="6.5"/><path class="ln" d="M169.5 98h13M176 91.5v13"/><rect class="gate" x="193" y="16" width="30" height="24" rx="4"/><text x="208" y="32">Rz</text><rect class="gate" x="193" y="86" width="30" height="24" rx="4"/><text x="208" y="102">Ry</text></svg><div>
+      <h3>PPO-QGP: automated quantum kernel design for Gaussian process regression</h3>
+      <p class="by">K. Bükrü, R. Sturm, T. Siefkes. Poster presented at QTML 2026, Stellenbosch</p>
+      <p>A reinforcement learning agent builds quantum kernel circuits and is scored by how well the resulting model explains the data.</p>
+      <div class="links"><a href="https://indico.nithecs.ac.za/event/12/contributions/452/">Contribution</a><a href="https://indico.nithecs.ac.za/event/12/contributions/452/attachments/330/366/qtml_2026_extended_abstract.pdf">Extended abstract (PDF)</a>
+      <details class="bib"><summary>BibTeX</summary><pre>@misc{bukru2026ppoqgp,
+  title        = {{PPO-QGP}: Automated Quantum Kernel Design for {Gaussian} Process Regression},
+  author       = {B{\"u}kr{\"u}, Kerem and Sturm, Ralf and Siefkes, Tjark},
+  howpublished = {Poster, Quantum Techniques in Machine Learning (QTML)},
+  year         = {2026}
+}</pre></details></div></div></article>
+  </section>
 
-  <p>I work on Gaussian processes and variational quantum algorithms at the German Aerospace Center (DLR) in Stuttgart, as a PhD candidate with the University of Stuttgart and a DLR Quantum Fellow.</p>
-  <p>Before that I studied mechanical engineering at TU Dortmund and wrote my Master's thesis at Lund University.</p>
-
-  <h2>Research</h2>
-  <ul>
-    <li>Quantum kernels for Gaussian processes<div class="sub">Automated design of quantum fidelity kernel circuits with reinforcement learning</div></li>
-    <li>Quantum linear algebra for Gaussian processes<div class="sub">Variational quantum linear solvers and variational quantum PCA</div></li>
-    <li>Metamodels for crashworthiness<div class="sub">Surrogate models for finite element crash simulations</div></li>
-  </ul>
-
-  <h2>Writing</h2>
-  <ul>
-    <li><div class="row"><a href="https://iopscience.iop.org/article/10.1088/2632-2153/aeb504/meta">Variational quantum PCA for Hilbert space GPs</a><em>2026</em></div><div class="sub">Machine Learning: Science and Technology, accepted</div></li>
-    <li><div class="row"><a href="https://indico.nithecs.ac.za/event/12/contributions/452/attachments/330/366/qtml_2026_extended_abstract.pdf">PPO-QGP: automated quantum kernel design</a><em>2026</em></div><div class="sub">QTML 2026, poster</div></li>
-    <li><div class="row"><a href="https://arxiv.org/abs/2510.15486">A hybrid quantum solver for GP regression</a><em>2026</em></div><div class="sub">Machine Learning: Science and Technology, accepted · arXiv:2510.15486</div></li>
-  </ul>
-
-  <h2>Experience</h2>
-  <ul>
-    <li><div class="row"><span>Research Scientist, DLR</span><em>2023 – now</em></div><div class="sub">Institute of Vehicle Concepts, Stuttgart · DLR Quantum Fellowship Program</div></li>
-    <li><div class="row"><span>Research Assistant, TU Dortmund</span><em>2022 – 2023</em></div><div class="sub">Shape optimization with damage-incorporated material models</div></li>
-    <li><div class="row"><span>Working Student, Siemens Energy</span><em>2022 – 2023</em></div><div class="sub">Gas turbine measurements and predictive models</div></li>
-    <li><div class="row"><span>Intern, Porsche</span><em>2022</em></div><div class="sub">Finite element crash simulations in LS-DYNA</div></li>
-  </ul>
-  <details>
-    <summary>Earlier</summary>
-    <ul>
-      <li><div class="row"><span>Research Assistant, TU Dortmund</span><em>2021 – 2022</em></div><div class="sub">Magneto-mechanically coupled finite element framework</div></li>
-      <li><div class="row"><span>Working Student and Intern, Bosch Rexroth</span><em>2021 – 2022</em></div><div class="sub">Gear fatigue strength and transmission components</div></li>
-      <li><div class="row"><span>Student Assistant, TU Dortmund</span><em>2019 – 2021</em></div><div class="sub">Dynamic finite element codes in MATLAB and Python</div></li>
-      <li><div class="row"><span>Tutor, higher mathematics, TU Dortmund</span><em>2018 – 2019</em></div></li>
+  <section>
+    <h2>Experience</h2>
+    <ul class="list">
+      <li><span class="y">2023 – now</span><div><b>Research Scientist, DLR</b><span>Institute of Vehicle Concepts, Stuttgart. Surrogate models for crashworthiness, quantum machine learning</span></div></li>
+      <li><span class="y">2022 – 2023</span><div><b>Research Assistant, TU Dortmund</b><span>Shape optimization with damage-incorporated material models</span></div></li>
+      <li><span class="y">2022 – 2023</span><div><b>Working Student, Siemens Energy</b><span>Gas turbine measurements and predictive models</span></div></li>
+      <li><span class="y">2022</span><div><b>Intern, Porsche</b><span>Finite element crash simulations in LS-DYNA</span></div></li>
     </ul>
-  </details>
+    <details class="more"><summary>Earlier roles</summary>
+    <ul class="list">
+      <li><span class="y">2021 – 2022</span><div><b>Research Assistant, TU Dortmund</b><span>Magneto-mechanically coupled finite element framework</span></div></li>
+      <li><span class="y">2021 – 2022</span><div><b>Working Student and Intern, Bosch Rexroth</b><span>Gear fatigue strength and transmission components</span></div></li>
+      <li><span class="y">2019 – 2021</span><div><b>Student Assistant, TU Dortmund</b><span>Dynamic finite element codes in MATLAB and Python</span></div></li>
+      <li><span class="y">2018 – 2019</span><div><b>Tutor for higher mathematics, TU Dortmund</b></div></li>
+    </ul></details>
+  </section>
 
-  <h2>Education</h2>
-  <ul>
-    <li><div class="row"><span>PhD, Quantum Machine Learning</span><em>2023 – now</em></div><div class="sub">DLR and University of Stuttgart</div></li>
-    <li><div class="row"><span>M.Sc. (1.0) and B.Sc. (1.2), Mechanical Engineering</span><em>2017 – 2023</em></div><div class="sub">TU Dortmund · Master's thesis at Lund University on topology optimization</div></li>
-    <li><div class="row"><span>Deutschlandstipendium</span><em>2019 – 2023</em></div></li>
-  </ul>
-
-  <h2>Elsewhere</h2>
-  <ul>
-    <li><div class="row"><a href="mailto:kerembuekrue@gmail.com">Email</a><em>kerembuekrue@gmail.com</em></div></li>
-    <li><div class="row"><a href="https://github.com/kerembuekrue">GitHub</a><em>kerembuekrue</em></div></li>
-    <li><div class="row"><a href="https://linkedin.com/in/kerembkr">LinkedIn</a><em>kerembkr</em></div></li>
-    <li><div class="row"><a href="assets/cv.pdf">CV</a><em>PDF</em></div></li>
-  </ul>
-
+  <section>
+    <h2>Education</h2>
+    <ul class="list">
+      <li><span class="y">2023 – now</span><div><b>PhD, Quantum Machine Learning</b><span>University of Stuttgart and DLR</span></div></li>
+      <li><span class="y">2017 – 2023</span><div><b>M.Sc. (1.0) and B.Sc. (1.2), Mechanical Engineering</b><span>TU Dortmund, Master's thesis on topology optimization at Lund University. Deutschlandstipendium 2019 – 2023</span></div></li>
+    </ul>
+  </section>
   <footer>© 2026 Kerem Bükrü</footer>
 </main>
+</div>
 </body>
 </html>
